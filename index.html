@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш год с тобой ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out;
+            background-color: #0a0a2a;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 42, 0.7);
+            z-index: 0;
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 30px 20px;
+        }
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        #text {
+            font-size: 1.15em;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            min-height: 150px;
+            white-space: pre-wrap;
+            text-align: left;
+            color: #f0f0f0;
+        }
+        #buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        button {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+        }
+        button:hover {
+            background: #ff1a1a;
+            transform: scale(1.05);
+        }
+        button.hidden {
+            display: none;
+        }
+        .fade-out {
+            animation: fadeOut 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="title">Давай пройдёмся по нашему году, прежде чем он закончится? ^^</h1>
+        <div id="text"></div>
+        <div id="buttons">
+            <button id="btn-start" onclick="startJourney()">Хорошо</button>
+            <button id="btn-beginning" class="hidden" onclick="showBlock('beginning')">Начало</button>
+            <button id="btn-middle" class="hidden" onclick="showBlock('middle')">Середина</button>
+            <button id="btn-end" class="hidden" onclick="showBlock('end')">Конец</button>
+            <button id="btn-newyear" class="hidden" onclick="showNewYear()">С новым годом!</button>
+        </div>
+    </div>
+
+    <script>
+        const texts = {
+            beginning: "Я чудесно помню наш самый лучший день — 2 июня. Именно в этот день такая неотразимая и невероятно очаровательная девочка выбрала меня и вытащила меня из моих же лап ^^.\n\nВ этот период было столько всего чудесного: наше первое «я люблю тебя» в комнате — помнишь, как мы смущались перед тем, как это сказать? Наши первые клички и то, как нам непривычно и приятно было их использовать.\n\nВ то время я понял, что по уши влюблён ❤️.",
+            middle: "Середина этого года была такой же чудесной, как и начало. Я помню, как мы узнавали друг друга получше, учились открывать наши проблемы и решать их вместе.\n\nПомню, как ты открывалась мне со всех своих чудесных сторон, и чем больше открывалась, тем больше я в тебя влюблялся ❤️. В твой смех, в то, как ты беспокоишься, в то, как ты заботишься, в то, какая ты у меня нежная и умная.\n\nТогда я понял, что ужасно боюсь тебя потерять.",
+            end: "В конце этого года мы с тобой столкнулись со многими вопросами, которые нужно было решить, и начали открываться друг другу ещё больше. А самое главное — что мы помогли друг другу стать ещё лучше, чем были ^^.\n\nЧестно, оборачиваясь в прошлое, я уже не могу узнать человека, которым был раньше. С тобой я стал мягче, научился наконец полностью доверять хотя бы одному человеку рядом со мной, и, конечно же, ты вернула мне мою давно потерянную способность строить планы на будущее и мечтать о будущем.\n\nА самое главное — я понял для себя, что ты именно тот человек, с которым я хочу провести всю свою жизнь, и человек, в котором я никогда не хочу и не захочу что-либо менять.",
+            newyear: "Я безумно люблю тебя, Лей, и готов провести все такие же праздники с тобой. С Новым годом, милая! 🎄❤️"
+        };
+
+        let typingInterval;
+        let readBlocks = { beginning: false, middle: false, end: false };
+
+        function typeText(text, callback) {
+            const textEl = document.getElementById('text');
+            textEl.textContent = '';
+            textEl.classList.remove('fade-out');
+            let i = 0;
+            clearInterval(typingInterval);
+            typingInterval = setInterval(() => {
+                if (i < text.length) {
+                    textEl.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typingInterval);
+                    if (callback) callback();
+                }
+            }, 30);
+        }
+
+        function hideButtons() {
+            document.querySelectorAll('#buttons button').forEach(btn => btn.classList.add('hidden'));
+        }
+
+        function fadeOutText(callback) {
+            const textEl = document.getElementById('text');
+            textEl.classList.add('fade-out');
+            setTimeout(() => {
+                textEl.classList.remove('fade-out');
+                if (callback) callback();
+            }, 500);
+        }
+
+        function setBackground(file) {
+            document.body.style.backgroundImage = `url('${file}')`;
+        }
+
+        function startJourney() {
+            setBackground('image1.jpg');
+            document.getElementById('title').textContent = 'Наш год ❤️';
+            document.getElementById('btn-start').classList.add('hidden');
+            document.getElementById('btn-beginning').classList.remove('hidden');
+            document.getElementById('btn-middle').classList.remove('hidden');
+            document.getElementById('btn-end').classList.remove('hidden');
+            document.getElementById('text').textContent = 'Выбери, с чего начнём ^^';
+        }
+
+        function showBlock(block) {
+            hideButtons();
+            readBlocks[block] = true;
+
+            if (block === 'beginning') {
+                setBackground('image2.jpg');
+                fadeOutText(() => {
+                    typeText(texts.beginning, () => {
+                        showRemainingButtons();
+                    });
+                });
+            } else if (block === 'middle') {
+                setBackground('image3.jpg');
+                fadeOutText(() => {
+                    typeText(texts.middle, () => {
+                        showRemainingButtons();
+                    });
+                });
+            } else if (block === 'end') {
+                setBackground('image4.jpg');
+                fadeOutText(() => {
+                    typeText(texts.end, () => {
+                        showRemainingButtons();
+                    });
+                });
+            }
+        }
+
+        function showRemainingButtons() {
+            if (!readBlocks.beginning) document.getElementById('btn-beginning').classList.remove('hidden');
+            if (!readBlocks.middle) document.getElementById('btn-middle').classList.remove('hidden');
+            if (!readBlocks.end) document.getElementById('btn-end').classList.remove('hidden');
+
+            if (readBlocks.beginning && readBlocks.middle && readBlocks.end) {
+                document.getElementById('btn-newyear').classList.remove('hidden');
+            }
+        }
+
+        function showNewYear() {
+            hideButtons();
+            setBackground('image5.jpg');
+            fadeOutText(() => {
+                typeText(texts.newyear);
+            });
+        }
+    </script>
+</body>
+</html>
+
