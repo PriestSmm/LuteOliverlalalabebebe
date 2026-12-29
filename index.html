@@ -92,14 +92,27 @@
         <source src="sigma.mp3" type="audio/mpeg">
     </audio>
 
-    <audio id="click-sound">
+    <audio id="click-sound-1">
         <source src="hidoi na.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound-2">
+        <source src="hidoi na2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound-3">
+        <source src="hidoi na3.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound-4">
+        <source src="hidoi na4.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound-5">
+        <source src="hidoi na5.mp3" type="audio/mpeg">
     </audio>
 
     <div class="container">
         <h1 id="title">Давай пройдёмся по нашему году, прежде чем он закончится? ^^</h1>
         <div id="text"></div>
         <div id="buttons">
+            <button id="btn-sound" onclick="enableSound()">Включить звуки?</button>
             <button id="btn-start" onclick="startJourney()">Хорошо</button>
             <button id="btn-beginning" class="hidden" onclick="showBlock('beginning')">Начало</button>
             <button id="btn-middle" class="hidden" onclick="showBlock('middle')">Середина</button>
@@ -118,11 +131,22 @@
 
         let typingInterval;
         let readBlocks = { beginning: false, middle: false, end: false };
+        let soundEnabled = false;
 
-        function playClickSound() {
-            const clickSound = document.getElementById('click-sound');
-            clickSound.currentTime = 0;
-            clickSound.play();
+        function playSound(id, volume = 0.4) {
+            if (!soundEnabled) return;
+            const sound = document.getElementById(id);
+            sound.volume = volume;
+            sound.currentTime = 0;
+            sound.play();
+        }
+
+        function enableSound() {
+            soundEnabled = true;
+            const bgMusic = document.getElementById('bg-music');
+            bgMusic.volume = 0.2;
+            bgMusic.play();
+            document.getElementById('btn-sound').classList.add('hidden');
         }
 
         function typeText(text, callback) {
@@ -160,11 +184,7 @@
         }
 
         function startJourney() {
-            playClickSound();
-            const bgMusic = document.getElementById('bg-music');
-            bgMusic.volume = 0.4;
-            bgMusic.play();
-
+            playSound('click-sound-1', 0.4);
             setBackground('image1.jpg');
             document.getElementById('title').textContent = 'Наш год ❤️';
             document.getElementById('btn-start').classList.add('hidden');
@@ -175,11 +195,11 @@
         }
 
         function showBlock(block) {
-            playClickSound();
             hideButtons();
             readBlocks[block] = true;
 
             if (block === 'beginning') {
+                playSound('click-sound-2', 0.4);
                 setBackground('image2.jpg');
                 fadeOutText(() => {
                     typeText(texts.beginning, () => {
@@ -187,6 +207,7 @@
                     });
                 });
             } else if (block === 'middle') {
+                playSound('click-sound-3', 0.4);
                 setBackground('image3.jpg');
                 fadeOutText(() => {
                     typeText(texts.middle, () => {
@@ -194,6 +215,7 @@
                     });
                 });
             } else if (block === 'end') {
+                playSound('click-sound-4', 0.4);
                 setBackground('image4.jpg');
                 fadeOutText(() => {
                     typeText(texts.end, () => {
@@ -214,7 +236,7 @@
         }
 
         function showNewYear() {
-            playClickSound();
+            playSound('click-sound-5', 0.4);
             hideButtons();
             setBackground('image5.jpg');
             fadeOutText(() => {
