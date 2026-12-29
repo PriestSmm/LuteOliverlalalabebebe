@@ -88,6 +88,14 @@
 </head>
 <body>
 
+    <audio id="bg-music" loop>
+        <source src="sigma.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="click-sound">
+        <source src="hidoi na.mp3" type="audio/mpeg">
+    </audio>
+
     <div class="container">
         <h1 id="title">Давай пройдёмся по нашему году, прежде чем он закончится? ^^</h1>
         <div id="text"></div>
@@ -110,6 +118,12 @@
 
         let typingInterval;
         let readBlocks = { beginning: false, middle: false, end: false };
+
+        function playClickSound() {
+            const clickSound = document.getElementById('click-sound');
+            clickSound.currentTime = 0;
+            clickSound.play();
+        }
 
         function typeText(text, callback) {
             const textEl = document.getElementById('text');
@@ -146,6 +160,11 @@
         }
 
         function startJourney() {
+            playClickSound();
+            const bgMusic = document.getElementById('bg-music');
+            bgMusic.volume = 0.4;
+            bgMusic.play();
+
             setBackground('image1.jpg');
             document.getElementById('title').textContent = 'Наш год ❤️';
             document.getElementById('btn-start').classList.add('hidden');
@@ -156,6 +175,7 @@
         }
 
         function showBlock(block) {
+            playClickSound();
             hideButtons();
             readBlocks[block] = true;
 
@@ -194,6 +214,7 @@
         }
 
         function showNewYear() {
+            playClickSound();
             hideButtons();
             setBackground('image5.jpg');
             fadeOutText(() => {
@@ -203,4 +224,3 @@
     </script>
 </body>
 </html>
-
